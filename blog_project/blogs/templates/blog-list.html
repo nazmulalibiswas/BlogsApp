@@ -1,0 +1,50 @@
+{% extends 'master/base.html' %}
+
+{% block content %}
+  <h1>Blog List Page</h1>
+  <a href="{% url 'add_blog_view' %}" class="btn btn-primary">Add Blog</a>
+  <form method="GET" class="row g-3 mt-2">
+  <div class="col-auto">
+    <input type="text" name="search_data" class="form-control" id="" placeholder="Search by: Author, Title">
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary mb-3">Search</button>
+    <a href="{% url 'blog_list' %}" class="btn btn-danger mb-3">Clear</a>
+  </div>
+  </form>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Sl</th>
+        <th>Image</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Publish Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for data in blog_data %}
+      <tr>
+        <td>{{forloop.counter}}</td>
+        <td>
+          {% if data.blog_image %}
+          <img src="{{data.blog_image.url}}" width="50px" alt="" srcset="">
+          {% else %}
+            No Preview
+          {% endif %}
+        </td>
+        <td>{{data.title}}</td>
+        <td>{{data.author_name}}</td>
+        <td>{{data.publish_date}}</td>
+        <td>
+          <a href="{% url 'details_blog_view' data.id %}" class="btn btn-info">View</a>
+          <a href="{% url 'edit_blog_view' data.id %}" class="btn btn-info">Edit</a>
+          <a href="{% url 'delete_blog_view' data.id %}" class="btn btn-danger">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

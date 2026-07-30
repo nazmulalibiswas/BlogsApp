@@ -1,0 +1,66 @@
+{% extends 'master/base.html' %}
+
+{% block content %}
+  <h1>Edit Blog Info Page</h1>
+
+  <form action="" method="POST" enctype="multipart/form-data" >
+    {% csrf_token %}
+    <div class="mb-3">
+    <label for="exampleFormControlInput1" class="form-label">Title</label>
+    <input type="text" class="form-control" name="title" value="{{blog_data.title}}" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+
+    <div class="mb-3">
+    <label for="exampleFormControlInput1" class="form-label">Author</label>
+    <input type="text" class="form-control" name="author" value="{{blog_data.author_name}}" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+
+    <div class="mb-3">
+    <label for="exampleFormControlInput1" class="form-label">Content</label>
+    <textarea name="content" class="form-control" id="">{{blog_data.content}}</textarea>
+    </div>
+
+    <div class="mb-3">
+    <label for="exampleFormControlInput1" class="form-label">Category</label> 
+      <select name="category" class="form-control" id="">
+        <option value="Educational"
+        {% if blog_data.category == 'Educational'%}
+        selected
+        {%endif%}
+        >Educational</option>
+        <option value="Technologies"
+                {% if blog_data.category == 'Technologies'%}
+        selected
+        {%endif%}
+        >Technologies</option>
+        <option value="Sports"
+                {% if blog_data.category == 'Sports'%}
+        selected
+        {%endif%}
+        >Sports</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+    <label for="exampleFormControlInput1" class="form-label">Image</label>
+    <input type="file" class="form-control" name="image" id="exampleFormControlInput1" placeholder="name@example.com">
+
+      {% if blog_data.blog_image %}
+      <img src="{{blog_data.blog_image.url}}" width="50px" alt="">
+      {% else %}
+      No Preview
+      {% endif %}
+
+    </div>
+
+    <div class="mb-3">
+    <label for="exampleFormControlInput1" class="form-label">Publish Date</label>
+    <input type="date" class="form-control" name="publish_date" value="{{ blog_data.publish_date | date:'Y-m-d'}}" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+
+    <div class="mb-3">
+     <input type="submit" class="form-control btn-success" value="Edit Blog" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+  
+  </form>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'master/base.html' %}
+
+{% block content %}
+  <h1>Add Blog Info Page</h1>
+
+  <form action="" method="POST" enctype="multipart/form-data" >
+    {% csrf_token %}
+    <div class="mb-3">
+    <label for="exampleFormControlInput1" class="form-label">Title</label>
+    <input type="text" class="form-control" name="title" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+
+    <div class="mb-3">
+    <label for="exampleFormControlInput1" class="form-label">Author</label>
+    <input type="text" class="form-control" name="author" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+
+    <div class="mb-3">
+    <label for="exampleFormControlInput1" class="form-label">Content</label>
+    <textarea name="content" class="form-control" id=""></textarea>
+    </div>
+
+    <div class="mb-3">
+    <label for="exampleFormControlInput1" class="form-label">Category</label> 
+      <select name="category" class="form-control" id="">
+        <option value="Educational">Educational</option>
+        <option value="Technologies">Technologies</option>
+        <option value="Sports">Sports</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+    <label for="exampleFormControlInput1" class="form-label">Image</label>
+    <input type="file" class="form-control" name="image" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+
+    <div class="mb-3">
+    <label for="exampleFormControlInput1" class="form-label">Publish Date</label>
+    <input type="date" class="form-control" name="publish_date" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+
+    <div class="mb-3">
+     <input type="submit" class="form-control btn-success" value="Add Blog" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+  
+  </form>
+{% endblock %}
